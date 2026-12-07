@@ -4,7 +4,6 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 // Hatayı çözen nokta-eğik çizgili import:
 import WhatsAppButton from './WhatsAppButton'
-import CookieBanner from '@/components/cookie-banner'
 import { LocalBusinessJsonLd } from '@/components/json-ld'
 import { StickyCta } from '@/components/sticky-cta'
 import { AttributionCapture } from '@/components/attribution-capture'
@@ -89,7 +88,6 @@ export default function RootLayout({
 
           <WhatsAppButton />
           <StickyCta />
-          <CookieBanner />
           <AttributionCapture />
         </LanguageProvider>
 

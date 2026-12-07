@@ -40,23 +40,40 @@ const legalLinks: Record<Locale, { href: string; label: string }[]> = {
   ],
 }
 
-const content: Record<Locale, { tagline: string; copyright: string }> = {
+const content: Record<Locale, { tagline: string; copyright: string; cookiePreferences: string }> = {
   tr: {
     tagline: "Omnitek Telekom ve Teknoloji Sistem Entegratörü",
     copyright: `© ${new Date().getFullYear()} Omnitek Telekom. Tüm hakları saklıdır.`,
+    cookiePreferences: "Çerez Tercihleri",
   },
   en: {
     tagline: "Omnitek Telekom & Technology Systems Integrator",
     copyright: `© ${new Date().getFullYear()} Omnitek Telekom. All rights reserved.`,
+    cookiePreferences: "Cookie Preferences",
   },
+}
+
+type ZarazConsent = { showConsentModal?: () => void; consent?: { modal?: boolean } }
+
+// Çerez onayı Cloudflare Zaraz'da (kenarda eklenir, bu repoda değil; stil/metin: docs/zaraz/).
+// Zaraz yoksa (localhost, *.vercel.app önizlemeleri) sessizce hiçbir şey yapmaz.
+function openCookiePreferences() {
+  const zaraz = (window as unknown as { zaraz?: ZarazConsent }).zaraz
+  if (typeof zaraz?.showConsentModal === "function") {
+    zaraz.showConsentModal()
+  } else if (zaraz?.consent) {
+    zaraz.consent.modal = true
+  }
 }
 
 export function Footer() {
   const { locale } = useLanguage()
   const t = content[locale]
 
+  // WhatsApp butonu sağ altta sabit (56px; mobilde alttan 96px, md+ 24px). Sayfa en alta kaydırıldığında
+  // alt satır (telif, Gizlilik/KVKK/Çerez Tercihleri) butonun altında kalmasın diye alt boşluk butonu aşıyor.
   return (
-    <footer className="relative -mt-px bg-[#12203F] py-12">
+    <footer className="relative -mt-px bg-[#12203F] pt-12 pb-40 md:pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo */}
@@ -102,7 +119,7 @@ export function Footer() {
           <p className="text-sm text-[#C7D4F5]">
             {t.copyright}
           </p>
-          <nav className="flex flex-wrap justify-center gap-4">
+          <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2">
             {legalLinks[locale].map((link) => (
               <Link prefetch={false}
                 key={link.href}
@@ -112,6 +129,13 @@ export function Footer() {
                 {link.label}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={openCookiePreferences}
+              className="text-xs text-[#C7D4F5] hover:text-white transition-colors cursor-pointer"
+            >
+              {t.cookiePreferences}
+            </button>
           </nav>
         </div>
       </div>

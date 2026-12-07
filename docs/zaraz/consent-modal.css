@@ -1,0 +1,291 @@
+/*
+ * Omnitek H3S: Cloudflare Zaraz consent modal (custom CSS)
+ * Paste location: Cloudflare dashboard, Zaraz > Consent > Custom CSS. Details in README.md.
+ *
+ * SELECTORS
+ * Cloudflare's Custom CSS page (developers.cloudflare.com/zaraz/consent-management/custom-css/)
+ * documents no selectors, class names or CSS variables. Every selector below comes from the
+ * live modal on omnitekh3s.com, read on 2026-12-07:
+ *   dialog.cf_modal              the modal, opened with showModal() (top layer, page inert behind it)
+ *   .title_container > h2#cf_modal_title
+ *   p.cf_consent-intro           stays empty: the <p> tags in the modal text close it, so the
+ *                                text lands as sibling <p> elements directly under .cf_modal
+ *   hr, ul.cf_consent-container > li.cf_consent-element (checkbox wrapper + label > h3 + p)
+ *   .cf_consent-buttons > .cf_button.cf_button--accept | --reject | --save
+ * The modal is rendered inside a shadow root on div.cf_modal_container. Zaraz puts its default
+ * <style> first and an empty second <style> after it (presumably the Custom CSS slot), so rules
+ * here win at equal specificity. Cloudflare may rename these classes in a future release. If the
+ * modal falls back to its default look, the markup should be checked again.
+ *
+ * DESIGN TOKENS (copied from the repo; plain values because this file is pasted outside the app)
+ *   navy surface   #12203F  --foreground, footer background (app/globals.css, components/footer.tsx)
+ *   primary        #2F5FF0  --primary; hover #1F4BD0 (gradient end in the pilot CTA)
+ *   muted text     #C7D4F5  footer text color
+ *   link / focus   #7FA4FF  heading gradient start in benefits-section.tsx
+ *   card radius    14px     rounded-xl = calc(--radius 0.625rem + 4px); button radius 8px = rounded-md
+ *   card shadow    0 24px 60px -24px rgba(47,95,240,0.45)  (pilot / marketing cards)
+ *   hairlines      rgba(255,255,255,0.10)  footer border-white/10; surfaces white/8 + border white/15 (dark section cards)
+ * Contrast on #12203F (WCAG 2.x): white 16.1:1, #C7D4F5 10.9:1, #7FA4FF 6.6:1,
+ * white on #2F5FF0 5.2:1, outline border white/40 3.7:1 (non-text ≥ 3:1). All pass AA.
+ *
+ * FONTS
+ * next/font serves the site fonts under generated family names ("interTr", "inter", "plusJakarta"…)
+ * that can change with any rename or build. The font *files* are registered on the page, though,
+ * and the site's CSS custom properties --font-sans / --font-heading inherit through the shadow
+ * root into the dialog (checked on the live site). So var(--font-sans) gives the same Inter / Plus Jakarta
+ * Sans the page already loaded: no extra bytes, and no request to Google before consent. A Google
+ * Fonts @import was ruled out for three reasons: it sends the visitor's IP to Google from the consent screen itself,
+ * it adds bytes, and Chrome ignores @font-face declared inside a shadow root anyway. If the
+ * variables are ever missing, the fallback is the system UI stack.
+ *
+ * KVKK / DARK PATTERNS
+ * "Tümünü kabul et" and "Reddet" sit side by side with the same width, height, font size and weight.
+ * Only the fill differs (primary vs. high-contrast outline). "Tercihlerimi kaydet" is a full-width
+ * outline button underneath. No hidden, low-contrast or text-link reject option.
+ *
+ * WHATSAPP BUTTON
+ * The site's WhatsApp button is position: fixed; z-index: 50 (bottom 96px on mobile, 24px from md up).
+ * Zaraz opens the modal with showModal(), so it sits in the browser's top layer above any z-index
+ * and the page behind it is inert while it is open. The WhatsApp button is covered and unclickable
+ * only until the visitor picks an option. After that the modal closes and nothing stays on top.
+ * The bottom sheet below is no taller than it needs to be (max 85dvh).
+ */
+
+.cf_modal {
+  --padding: 24px;
+  --h3s-navy: #12203F;
+  --h3s-primary: #2F5FF0;
+  --h3s-primary-hover: #1F4BD0;
+  --h3s-text: #FFFFFF;
+  --h3s-muted: #C7D4F5;
+  --h3s-link: #7FA4FF;
+  --h3s-line: rgba(255, 255, 255, 0.10);
+  --h3s-outline: rgba(255, 255, 255, 0.40);
+  --h3s-surface-hover: rgba(255, 255, 255, 0.08);
+
+  max-width: 520px;
+  padding-bottom: 0; /* the button bar closes the box and sticks to the bottom edge */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  background-color: var(--h3s-navy);
+  color: var(--h3s-text);
+  font-family: var(--font-sans, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  filter: none; /* default drop-shadow replaced with the site's card shadow */
+  box-shadow: 0 24px 60px -24px rgba(47, 95, 240, 0.45), 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Backdrop: the site's navy at 55% instead of the default black */
+dialog::backdrop {
+  background-color: rgba(18, 32, 63, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+/* Title */
+.title_container {
+  margin-bottom: 12px;
+}
+
+.cf_modal h2 {
+  font-family: var(--font-heading, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--h3s-text);
+}
+
+/* Modal text (see SELECTORS: it lands next to .cf_consent-intro, not inside it) */
+.cf_consent-intro,
+.cf_modal > p {
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: left; /* default is justify, which leaves wide gaps in Turkish text */
+  color: var(--h3s-muted);
+}
+
+.cf_modal > p + p {
+  margin-top: 8px;
+}
+
+.cf_modal > p:empty {
+  display: none;
+}
+
+.cf_modal strong {
+  font-weight: 600;
+  color: var(--h3s-text);
+}
+
+.cf_modal a {
+  color: var(--h3s-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: 4px;
+}
+
+.cf_modal a:hover {
+  color: var(--h3s-text);
+}
+
+hr {
+  margin-top: 20px;
+  background-color: var(--h3s-line);
+}
+
+/* Purposes (checkbox list) */
+ul {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.cf_consent-element {
+  grid-template-columns: 20px 1fr;
+}
+
+.cf_consent-element__checkbox-wrapper {
+  width: 20px;
+  height: 20px;
+  padding-top: 1px;
+}
+
+.cf-checkbox {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--h3s-primary);
+  cursor: pointer;
+}
+
+.cf_consent-element label {
+  cursor: pointer; /* the whole label toggles the checkbox, so the tap target is the full row */
+}
+
+.cf_modal h3 {
+  font-family: var(--font-heading, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--h3s-text);
+}
+
+.cf_consent-element p {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--h3s-muted);
+}
+
+/* Button bar: accept and reject side by side and the same size, save underneath at full width */
+.cf_consent-buttons {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  max-width: none;
+  margin: 0 calc(-1 * var(--padding));
+  padding: 16px var(--padding) 20px;
+  background-color: var(--h3s-navy);
+  border-top: 1px solid var(--h3s-line);
+}
+
+.cf_button {
+  box-sizing: border-box;
+  min-height: 44px;
+  height: auto;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  transition: background-color 200ms, border-color 200ms, color 200ms;
+}
+
+.cf_button--accept {
+  background-color: var(--h3s-primary);
+  border-color: var(--h3s-primary);
+  color: #FFFFFF;
+}
+
+.cf_button--accept:hover {
+  background-color: var(--h3s-primary-hover);
+  border-color: var(--h3s-primary-hover);
+}
+
+.cf_button--reject,
+.cf_button--save {
+  background-color: transparent;
+  border-color: var(--h3s-outline);
+  color: var(--h3s-text);
+}
+
+.cf_button--reject:hover,
+.cf_button--save:hover {
+  background-color: var(--h3s-surface-hover);
+  border-color: var(--h3s-text);
+}
+
+.cf_button--save {
+  grid-column: 1 / -1;
+}
+
+.cf_button:focus-visible,
+.cf-checkbox:focus-visible,
+.cf_modal a:focus-visible {
+  outline: 2px solid var(--h3s-link);
+  outline-offset: 2px;
+}
+
+/* Default modal switches to #222 in dark mode. Keep the brand navy in both modes. */
+@media (prefers-color-scheme: dark) {
+  .cf_modal {
+    background-color: var(--h3s-navy);
+    color: var(--h3s-text);
+  }
+
+  .cf_consent-buttons {
+    background-color: var(--h3s-navy);
+  }
+}
+
+/* Mobile: full-width bottom sheet, stacked buttons */
+@media (max-width: 639.98px) {
+  .cf_modal {
+    --padding: 20px;
+    inset: auto 0 0 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    max-height: 85vh;
+    max-height: 85dvh;
+    border-width: 1px 0 0;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .cf_modal h2 {
+    font-size: 20px;
+  }
+
+  .cf_consent-buttons {
+    grid-template-columns: 1fr;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cf_button {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf_button {
+    transition: none;
+  }
+}
