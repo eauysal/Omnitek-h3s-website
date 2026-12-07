@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import { CookiePreferencesButton } from "@/components/cookie-preferences-button"
 import { siteConfig } from "@/lib/seo"
 
 const pageTitle = "Gizlilik Politikası | Omnitek H3S"
@@ -40,9 +41,12 @@ export default function GizlilikPolitikasiPage() {
       <Navbar />
       <section className="py-16 lg:py-24 pt-32 lg:pt-36">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-8">
+        <h1 className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
           Gizlilik Politikası
         </h1>
+        {/* TODO: TEYİT — metin hukukçu incelemesinden önce yayına alındı (7 Aralık 2026). İnceleme sonrası
+            metin değişirse bu tarih de güncellenecek. */}
+        <p className="text-sm text-muted-foreground mb-8">Son güncelleme: 7 Aralık 2026</p>
 
         <div className="space-y-8 text-muted-foreground leading-relaxed">
           <section>
@@ -50,9 +54,20 @@ export default function GizlilikPolitikasiPage() {
             <p>
               Omnitek H3S misafir Wi-Fi sistemine bağlanan kullanıcılardan; ad soyad, telefon numarası ve/veya
               e-posta adresi gibi bağlantı sırasında paylaşılan iletişim bilgilerini toplar. Ayrıca 5651 sayılı
-              kanun gereği bağlantı log kayıtları (IP adresi, bağlantı zamanı, cihaz bilgisi) tutulur. Web
-              sitemizdeki iletişim formunu doldurduğunuzda ad soyad, telefon, işletme adı, işletme türü ve şehir
-              bilgilerinizi işleriz.
+              kanun gereği bağlantı log kayıtları (IP adresi, bağlantı zamanı, cihaz bilgisi) tutulur.
+            </p>
+            <p className="mt-3">
+              Web sitemizdeki iletişim formunu doldurduğunuzda ad soyad, telefon numarası, işletme adı, işletme
+              türü ve şube sayısı bilgilerinizi; paylaşmayı tercih ederseniz pozisyon, şehir ve not bilgilerinizi
+              işleriz. Formla birlikte, talebinizin bize hangi kanaldan ulaştığını anlayabilmemiz için geliş
+              kaynağı bilgisi de iletilir: varsa reklam kampanyası etiketleri (UTM parametreleri), sizi sitemize
+              yönlendiren sitenin adresi ve sitemizde ilk açtığınız sayfa.
+            </p>
+            <p className="mt-3">
+              Sitemizi ziyaret ettiğinizde, sayfaların size ulaştırılabilmesi ve sitenin güvenliği için IP
+              adresiniz ve tarayıcı bilgileriniz gibi teknik veriler, barındırma ve altyapı hizmeti aldığımız
+              sağlayıcılar tarafından işlenir. Çerezler ve benzeri teknolojilerle işlenen veriler 5. bölümde
+              anlatılmıştır.
             </p>
           </section>
 
@@ -62,8 +77,14 @@ export default function GizlilikPolitikasiPage() {
               Misafir Wi-Fi sisteminde toplanan iletişim bilgileri, işletmenizin kendi müşterilerine kampanya ve
               bilgilendirme mesajı göndermesi amacıyla işletme sahibine sağlanır. Log kayıtları yalnızca 5651
               sayılı kanun kapsamındaki yasal yükümlülüğün yerine getirilmesi ve yetkili makamların talebi
-              halinde ibraz edilmesi amacıyla tutulur. İletişim formundan aldığımız bilgileri, talebiniz üzerine
-              sizinle iletişime geçmek ve ücretsiz saha keşfi randevusu planlamak için kullanırız.
+              halinde ibraz edilmesi amacıyla tutulur.
+            </p>
+            <p className="mt-3">
+              İletişim formundan aldığımız bilgileri, talebiniz üzerine sizinle iletişime geçmek, görüşme,
+              ücretsiz saha keşfi ve pilot planlamak için kullanırız. Geliş kaynağı bilgisini, hangi tanıtım
+              kanallarımızın işe yaradığını değerlendirmek için kullanırız. Onay vermeniz halinde, reklamlarımızın
+              etkisini ölçmek ve size ilgili içerik göstermek için Meta (Facebook/Instagram) çerezlerinden
+              yararlanırız (bkz. 5. bölüm).
             </p>
           </section>
 
@@ -76,18 +97,98 @@ export default function GizlilikPolitikasiPage() {
           </section>
 
           <section>
-            <h2 className="font-semibold text-foreground text-lg mb-2">4. Üçüncü Taraflarla Paylaşım</h2>
-            <p>
-              İletişim formu, Formspree adlı üçüncü taraf bir form işleme hizmeti üzerinden bize iletilir.
-              Verileriniz, yasal zorunluluklar dışında başka üçüncü taraflarla paylaşılmaz veya satılmaz.
+            <h2 className="font-semibold text-foreground text-lg mb-2">4. Hizmet Sağlayıcılar ve Üçüncü Taraflar</h2>
+            <p>Sitemizin çalışması için aşağıdaki hizmet sağlayıcılardan yararlanırız:</p>
+            <ul className="list-disc pl-5 space-y-2 mt-3">
+              <li>
+                <strong className="font-medium text-foreground">Formspree:</strong> iletişim formunun bize
+                e-posta olarak iletilmesi.
+              </li>
+              <li>
+                <strong className="font-medium text-foreground">Vercel:</strong> sitenin barındırılması ve
+                çerez kullanmayan, kimliğinizi belirlemeyen ziyaret istatistikleri (Vercel Web Analytics).
+              </li>
+              <li>
+                <strong className="font-medium text-foreground">Cloudflare:</strong> sitenin hızlı ve güvenli
+                sunulması ile çerez tercihlerinizin yönetimi (Cloudflare Zaraz).
+              </li>
+              <li>
+                <strong className="font-medium text-foreground">Meta (Facebook/Instagram):</strong> yalnızca
+                onay vermeniz halinde, reklamlarımızın etkisinin ölçülmesi ve size ilgili içerik gösterilmesi.
+                Meta bu verileri kendi{" "}
+                <a
+                  href="https://www.facebook.com/privacy/policy/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline"
+                >
+                  gizlilik politikası
+                </a>{" "}
+                kapsamında işler.
+              </li>
+            </ul>
+            {/* TODO: TEYİT — KVKK m.9 (yurt dışına aktarım) dayanağı hukukçu tarafından netleştirilecek
+                (standart sözleşme ve Kurum'a bildirim / açık rıza); metin sonuca göre güncellenecek. */}
+            <p className="mt-3">
+              Bu sağlayıcıların sunucuları yurt dışında bulunabilir. Verileriniz, burada sayılanlar ve yasal
+              zorunluluklar dışında üçüncü taraflarla paylaşılmaz ve satılmaz.
             </p>
           </section>
 
           <section>
-            <h2 className="font-semibold text-foreground text-lg mb-2">5. Çerezler</h2>
+            <h2 className="font-semibold text-foreground text-lg mb-2">5. Çerezler ve Benzeri Teknolojiler</h2>
             <p>
-              Sitemizde ziyaretçi trafiğini anonim şekilde ölçmek için temel analitik araçlar kullanılabilir. Bu
-              araçlar kişisel kimliğinizi belirlememektedir.
+              Çerezler, ziyaret ettiğiniz sitenin tarayıcınıza kaydettiği küçük metin dosyalarıdır. Sitemizde
+              çerezlerin yanında tarayıcınızın kendi hafızası (localStorage ve sessionStorage) da kullanılır.
+              Kullandıklarımızı amaçlarına göre aşağıda listeliyoruz.
+            </p>
+
+            <h3 className="font-medium text-foreground mt-5 mb-1">Onayınız gerekmeyenler</h3>
+            <ul className="list-disc pl-5 space-y-2">
+              <li>
+                <strong className="font-medium text-foreground">Çerez tercihiniz</strong> (
+                <code className="font-mono text-[0.9em]">zaraz-consent</code> çerezi, Cloudflare Zaraz): çerez
+                penceresinde yaptığınız seçimi saklar; böylece pencere her ziyarette yeniden açılmaz. Süresi 1
+                yıldır.
+              </li>
+              <li>
+                <strong className="font-medium text-foreground">Dil tercihiniz</strong> (
+                <code className="font-mono text-[0.9em]">h3s-locale</code>, tarayıcı hafızası): sitede
+                Türkçe/İngilizce seçimi yaptığınızda bu tercihi hatırlar.
+              </li>
+              {/* TODO: TEYİT — geliş kaynağı kaydının onay gerektirip gerektirmediği (KVKK Çerez Rehberi) hukukçuya sorulacak. */}
+              <li>
+                <strong className="font-medium text-foreground">Geliş kaynağı</strong> (
+                <code className="font-mono text-[0.9em]">h3s-attribution</code>, oturum hafızası): siteye hangi
+                kampanya veya siteden geldiğinizi tutar ve sekmeyi kapattığınızda silinir. Kimliğinizi belirleyen
+                bir bilgi içermez; yalnızca iletişim formunu gönderirseniz formla birlikte bize iletilir.
+              </li>
+              <li>
+                <strong className="font-medium text-foreground">Ziyaret istatistikleri</strong> (Vercel Web
+                Analytics): çerez kullanmaz; hangi sayfaların ne sıklıkla görüntülendiğini kimliğinizi
+                belirlemeden, toplu olarak ölçer.
+              </li>
+            </ul>
+
+            <h3 className="font-medium text-foreground mt-5 mb-1">Onayınıza bağlı olanlar</h3>
+            {/* TODO: TEYİT — Meta'ya iletilen alanlar ve Meta'nın tarayıcıya yazdığı çerezlerin adları/süreleri,
+                onay verilmiş bir tarayıcıda kontrol edilip buraya eklenecek. */}
+            <ul className="list-disc pl-5 space-y-2">
+              <li>
+                <strong className="font-medium text-foreground">Reklam ve Pazarlama</strong>{" "}
+                (Meta – Facebook/Instagram): reklamlarımızın etkisini ölçmek ve size ilgili içerik göstermek için
+                kullanılır. Yalnızca çerez penceresinde bu izni verirseniz çalışır. Onay verdiğinizde ziyaret
+                ettiğiniz sayfanın adresi, tarayıcı bilgileriniz ve IP adresiniz gibi teknik veriler Cloudflare
+                Zaraz aracılığıyla Meta&apos;ya iletilir.
+              </li>
+            </ul>
+
+            <h3 className="font-medium text-foreground mt-5 mb-1">Tercihinizi değiştirmek</h3>
+            <p>
+              Verdiğiniz onayı istediğiniz zaman sayfanın altındaki{" "}
+              <CookiePreferencesButton className="text-primary hover:underline">Çerez Tercihleri</CookiePreferencesButton>{" "}
+              bağlantısından geri alabilir veya değiştirebilirsiniz. Çerezleri ve site verilerini tarayıcınızın
+              ayarlarından da silebilirsiniz; bu durumda çerez penceresi bir sonraki ziyaretinizde yeniden açılır.
             </p>
           </section>
 

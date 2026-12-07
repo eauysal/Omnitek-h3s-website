@@ -3,6 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useLanguage, type Locale } from "@/lib/i18n/language-context"
+import { CookiePreferencesButton } from "@/components/cookie-preferences-button"
 
 const footerLinks: Record<Locale, { href: string; label: string }[]> = {
   tr: [
@@ -51,19 +52,6 @@ const content: Record<Locale, { tagline: string; copyright: string; cookiePrefer
     copyright: `© ${new Date().getFullYear()} Omnitek Telekom. All rights reserved.`,
     cookiePreferences: "Cookie Preferences",
   },
-}
-
-type ZarazConsent = { showConsentModal?: () => void; consent?: { modal?: boolean } }
-
-// Çerez onayı Cloudflare Zaraz'da (kenarda eklenir, bu repoda değil; stil/metin: docs/zaraz/).
-// Zaraz yoksa (localhost, *.vercel.app önizlemeleri) sessizce hiçbir şey yapmaz.
-function openCookiePreferences() {
-  const zaraz = (window as unknown as { zaraz?: ZarazConsent }).zaraz
-  if (typeof zaraz?.showConsentModal === "function") {
-    zaraz.showConsentModal()
-  } else if (zaraz?.consent) {
-    zaraz.consent.modal = true
-  }
 }
 
 export function Footer() {
@@ -129,13 +117,9 @@ export function Footer() {
                 {link.label}
               </Link>
             ))}
-            <button
-              type="button"
-              onClick={openCookiePreferences}
-              className="text-xs text-[#C7D4F5] hover:text-white transition-colors cursor-pointer"
-            >
+            <CookiePreferencesButton className="text-xs text-[#C7D4F5] hover:text-white transition-colors">
               {t.cookiePreferences}
-            </button>
+            </CookiePreferencesButton>
           </nav>
         </div>
       </div>
