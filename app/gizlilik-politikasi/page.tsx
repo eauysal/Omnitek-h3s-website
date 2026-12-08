@@ -45,7 +45,9 @@ export default function GizlilikPolitikasiPage() {
           Gizlilik Politikası
         </h1>
         {/* TODO: TEYİT — metin hukukçu incelemesinden önce yayına alındı (7 Aralık 2026; 8 Aralık'ta form
-            olayının Meta'ya iletimi eklendi). İnceleme sonrası metin değişirse bu tarih de güncellenecek. */}
+            olayının Meta'ya iletimi, ardından Google Analytics 4 / Meta / Zaraz açıklaması eklendi). İnceleme
+            sonrası metin değişirse bu tarih de güncellenecek. Görünür [KONTROL] işaretleri ve
+            [GA4 saklama süresi] yer tutucusu yayından önce çözülüp kaldırılmalı. */}
         <p className="text-sm text-muted-foreground mb-8">Son güncelleme: 8 Aralık 2026</p>
 
         <div className="space-y-8 text-muted-foreground leading-relaxed">
@@ -82,9 +84,9 @@ export default function GizlilikPolitikasiPage() {
             <p className="mt-3">
               İletişim formundan aldığımız bilgileri, talebiniz üzerine sizinle iletişime geçmek, görüşme,
               ücretsiz saha keşfi ve pilot planlamak için kullanırız. Geliş kaynağı bilgisini, hangi tanıtım
-              kanallarımızın işe yaradığını değerlendirmek için kullanırız. Onay vermeniz halinde, reklamlarımızın
-              etkisini ölçmek ve size ilgili içerik göstermek için Meta (Facebook/Instagram) çerezlerinden
-              yararlanırız (bkz. 5. bölüm).
+              kanallarımızın işe yaradığını değerlendirmek için kullanırız. Onay vermeniz halinde, sitemizin
+              nasıl kullanıldığını anlamak için Google Analytics&apos;ten; reklamlarımızın etkisini ölçmek ve size
+              ilgili içerik göstermek için Meta (Facebook/Instagram) araçlarından yararlanırız (bkz. 5. bölüm).
             </p>
           </section>
 
@@ -109,13 +111,30 @@ export default function GizlilikPolitikasiPage() {
                 çerez kullanmayan, kimliğinizi belirlemeyen ziyaret istatistikleri (Vercel Web Analytics).
               </li>
               <li>
-                <strong className="font-medium text-foreground">Cloudflare:</strong> sitenin hızlı ve güvenli
-                sunulması ile çerez tercihlerinizin yönetimi (Cloudflare Zaraz).
+                <strong className="font-medium text-foreground">Cloudflare (Cloudflare, Inc.):</strong> sitenin
+                hızlı ve güvenli sunulması; çerez tercihlerinizin yönetimi ve onayınıza bağlı ölçüm araçlarının
+                çalıştırılması (Cloudflare Zaraz, bkz. 5. bölüm).
               </li>
               <li>
-                <strong className="font-medium text-foreground">Meta (Facebook/Instagram):</strong> yalnızca
-                onay vermeniz halinde, reklamlarımızın etkisinin ölçülmesi ve size ilgili içerik gösterilmesi.
-                Meta bu verileri kendi{" "}
+                <strong className="font-medium text-foreground">Google (Google Ireland Ltd.) [KONTROL]:</strong>{" "}
+                yalnızca onay vermeniz halinde, sitemizin kullanım istatistikleri (Google Analytics 4). Google bu
+                verileri kendi{" "}
+                <a
+                  href="https://policies.google.com/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline"
+                >
+                  gizlilik politikası
+                </a>{" "}
+                kapsamında işler.
+              </li>
+              <li>
+                <strong className="font-medium text-foreground">
+                  Meta (Meta Platforms Ireland Ltd.) [KONTROL]:
+                </strong>{" "}
+                yalnızca onay vermeniz halinde, reklamlarımızın etkisinin ölçülmesi ve size ilgili içerik
+                gösterilmesi (Meta Pixel ve Conversions API). Meta bu verileri kendi{" "}
                 <a
                   href="https://www.facebook.com/privacy/policy/"
                   target="_blank"
@@ -130,17 +149,23 @@ export default function GizlilikPolitikasiPage() {
             {/* TODO: TEYİT — KVKK m.9 (yurt dışına aktarım) dayanağı hukukçu tarafından netleştirilecek
                 (standart sözleşme ve Kurum'a bildirim / açık rıza); metin sonuca göre güncellenecek. */}
             <p className="mt-3">
-              Bu sağlayıcıların sunucuları yurt dışında bulunabilir. Verileriniz, burada sayılanlar ve yasal
-              zorunluluklar dışında üçüncü taraflarla paylaşılmaz ve satılmaz.
+              Bu sağlayıcıların sunucuları yurt dışında bulunabilir; onayınıza bağlı ölçüm araçları için yurt
+              dışına aktarım 5. bölümde açıklanmıştır. Verileriniz, burada sayılanlar ve yasal zorunluluklar
+              dışında üçüncü taraflarla paylaşılmaz ve satılmaz.
             </p>
           </section>
 
           <section>
-            <h2 className="font-semibold text-foreground text-lg mb-2">5. Çerezler ve Benzeri Teknolojiler</h2>
+            <h2 className="font-semibold text-foreground text-lg mb-2">5. Çerezler ve Ölçüm Araçları</h2>
             <p>
               Çerezler, ziyaret ettiğiniz sitenin tarayıcınıza kaydettiği küçük metin dosyalarıdır. Sitemizde
-              çerezlerin yanında tarayıcınızın kendi hafızası (localStorage ve sessionStorage) da kullanılır.
-              Kullandıklarımızı amaçlarına göre aşağıda listeliyoruz.
+              çerezlerin yanında tarayıcınızın kendi hafızası (localStorage ve sessionStorage) ve onayınıza bağlı
+              ölçüm araçları da kullanılır. Kullandıklarımızı amaçlarına göre aşağıda listeliyoruz.
+            </p>
+            <p className="mt-3">
+              Sitenin çalışması için zorunlu olmayan çerezler ve ölçüm araçları, yalnızca çerez penceresinde
+              ilgili amaca açıkça onay vermeniz halinde çalışır. Pencerede hiçbir amaç önceden işaretli gelmez;
+              onay vermezseniz bu araçlar çalıştırılmaz.
             </p>
 
             <h3 className="font-medium text-foreground mt-5 mb-1">Onayınız gerekmeyenler</h3>
@@ -171,18 +196,52 @@ export default function GizlilikPolitikasiPage() {
             </ul>
 
             <h3 className="font-medium text-foreground mt-5 mb-1">Onayınıza bağlı olanlar</h3>
-            {/* TODO: TEYİT — Meta'ya iletilen alanlar ve Meta'nın tarayıcıya yazdığı çerezlerin adları/süreleri,
-                onay verilmiş bir tarayıcıda kontrol edilip buraya eklenecek. */}
+            {/* TODO: TEYİT — Google Analytics 4 ve Meta'ya iletilen alanlar ile bu araçların tarayıcıya yazdığı
+                çerezlerin adları/süreleri, onay verilmiş bir tarayıcıda kontrol edilip buraya eklenecek. */}
             <ul className="list-disc pl-5 space-y-2">
               <li>
+                <strong className="font-medium text-foreground">Analiz ve İstatistik</strong>{" "}
+                (Google Analytics 4 – Google Ireland Ltd.): sitemizin nasıl kullanıldığını, örneğin hangi
+                sayfaların ne sıklıkla ziyaret edildiğini, toplu istatistiklerle anlamak için kullanılır. Yalnızca
+                çerez penceresinde bu izni verirseniz çalışır. IP adresiniz Google&apos;a iletilmez (Cloudflare
+                Zaraz&apos;da IP adresini gizleme ayarı açıktır).
+              </li>
+              <li>
                 <strong className="font-medium text-foreground">Reklam ve Pazarlama</strong>{" "}
-                (Meta – Facebook/Instagram): reklamlarımızın etkisini ölçmek ve size ilgili içerik göstermek için
-                kullanılır. Yalnızca çerez penceresinde bu izni verirseniz çalışır. Onay verdiğinizde ziyaret
-                ettiğiniz sayfanın adresi, tarayıcı bilgileriniz ve IP adresiniz gibi teknik veriler Cloudflare
-                Zaraz aracılığıyla Meta&apos;ya iletilir. İletişim formunu gönderdiğinizde, formun gönderildiği
-                bilgisi ile seçtiğiniz işletme türü ve şube sayısı da (ad, telefon gibi bilgiler olmadan) iletilir.
+                (Meta Pixel ve Conversions API – Meta Platforms Ireland Ltd.): reklamlarımızın etkisini ölçmek, size
+                ilgili içerik göstermek ve sitemizdeki işlemleri (sayfa görüntülemeleri, WhatsApp düğmesine
+                tıklamalar ve iletişim formu gönderimleri) ölçmek için kullanılır. Yalnızca çerez penceresinde bu
+                izni verirseniz çalışır. Onay verdiğinizde ziyaret ettiğiniz sayfanın adresi, tarayıcı bilgileriniz
+                ve IP adresiniz gibi teknik veriler Cloudflare Zaraz aracılığıyla Meta&apos;ya iletilir. İletişim
+                formunu gönderdiğinizde yalnızca formun gönderildiği bilgisi ile seçtiğiniz işletme türü ve şube
+                sayısı iletilir; adınız, telefon numaranız, işletme adınız ve notunuz gibi form içerikleri
+                Meta&apos;yla paylaşılmaz.
               </li>
             </ul>
+            <p className="mt-3">
+              Bu araçlar sitemize, etiket yönetimi altyapısı olarak Cloudflare Zaraz (Cloudflare, Inc.) üzerinden
+              yüklenir. Zaraz araçları sunucu tarafında çalıştırır: veriler tarayıcınızdan Google&apos;a veya
+              Meta&apos;ya doğrudan değil, Cloudflare üzerinden iletilir. Zaraz, onay vermediğiniz amaçlara ait
+              araçları çalıştırmaz.
+            </p>
+
+            <h3 className="font-medium text-foreground mt-5 mb-1">Yurt dışına aktarım</h3>
+            {/* TODO: TEYİT — KVKK m.9, 1 Haziran 2024'ten beri yürürlükte olan değişiklikle açık rızayı yalnızca
+                arızi (ara sıra yapılan) aktarımlar için öngörüyor; düzenli aktarımlar için uygunluk kararı veya
+                standart sözleşme (Kurum'a bildirim) gerekebilir. Dayanak hukukçu tarafından netleştirilecek. */}
+            <p>
+              Google, Meta ve Cloudflare verileri Türkiye dışında işleyebilir. Onayınıza bağlı ölçüm araçları
+              kapsamında verilerinizin yurt dışına aktarımı, çerez penceresinde verdiğiniz açık rızaya dayanır
+              (KVKK m.9). [KONTROL]
+            </p>
+
+            <h3 className="font-medium text-foreground mt-5 mb-1">Saklama süreleri</h3>
+            <p>
+              Ölçüm araçlarıyla işlenen veriler, her sağlayıcının kendi saklama ayarları ve politikaları
+              çerçevesinde saklanır. Google Analytics 4&apos;teki kullanım verileri [GA4 saklama süresi] süreyle
+              saklanır. Meta&apos;ya iletilen veriler Meta&apos;nın gizlilik politikasında belirtilen süreler
+              boyunca saklanır. Çerez tercihiniz 1 yıl saklanır.
+            </p>
 
             <h3 className="font-medium text-foreground mt-5 mb-1">Tercihinizi değiştirmek</h3>
             <p>
@@ -200,7 +259,8 @@ export default function GizlilikPolitikasiPage() {
               <a href="mailto:info@omnitek.com.tr" className="text-primary hover:underline">
                 info@omnitek.com.tr
               </a>{" "}
-              adresinden bize ulaşabilirsiniz. Kişisel verilerinizle ilgili haklarınız için{" "}
+              adresinden bize ulaşabilirsiniz. KVKK&apos;nın 11. maddesinde sayılan haklarınız ve bunları nasıl
+              kullanabileceğiniz için{" "}
               <Link href="/kvkk" className="text-primary hover:underline">
                 KVKK Aydınlatma Metni
               </Link>
