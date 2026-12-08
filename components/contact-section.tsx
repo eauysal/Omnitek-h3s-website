@@ -276,6 +276,20 @@ export function ContactSection({ singleBranch = false }: { singleBranch?: boolea
         // ölçüm hatası formu etkilemesin
       }
 
+      // Zaraz dönüşüm olayı: yalnızca başarılı gönderimde, kişisel veri olmadan (işletme türü + şube sayısı).
+      // Zaraz panelinde Meta "Lead" gibi bir eyleme bağlanır; Meta yalnızca çerez onayı varsa çalışır.
+      // Zaraz yoksa (localhost, *.vercel.app önizlemeleri) hiçbir şey yapmaz.
+      try {
+        if (typeof window !== 'undefined' && (window as any).zaraz?.track) {
+          (window as any).zaraz.track('generate_lead', {
+            business_type: formData.businessType,
+            branch_count: formData.branchCount
+          });
+        }
+      } catch {
+        // ölçüm hatası formu etkilemesin (gönderim başarılı, hata mesajı gösterilmemeli)
+      }
+
       setIsSubmitted(true)
       setFormData(emptyForm)
       setConsent(false)

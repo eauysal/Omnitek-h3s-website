@@ -44,9 +44,9 @@ export default function GizlilikPolitikasiPage() {
         <h1 className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
           Gizlilik Politikası
         </h1>
-        {/* TODO: TEYİT — metin hukukçu incelemesinden önce yayına alındı (7 Aralık 2026). İnceleme sonrası
-            metin değişirse bu tarih de güncellenecek. */}
-        <p className="text-sm text-muted-foreground mb-8">Son güncelleme: 7 Aralık 2026</p>
+        {/* TODO: TEYİT — metin hukukçu incelemesinden önce yayına alındı (7 Aralık 2026; 8 Aralık'ta form
+            olayının Meta'ya iletimi eklendi). İnceleme sonrası metin değişirse bu tarih de güncellenecek. */}
+        <p className="text-sm text-muted-foreground mb-8">Son güncelleme: 8 Aralık 2026</p>
 
         <div className="space-y-8 text-muted-foreground leading-relaxed">
           <section>
@@ -179,7 +179,8 @@ export default function GizlilikPolitikasiPage() {
                 (Meta – Facebook/Instagram): reklamlarımızın etkisini ölçmek ve size ilgili içerik göstermek için
                 kullanılır. Yalnızca çerez penceresinde bu izni verirseniz çalışır. Onay verdiğinizde ziyaret
                 ettiğiniz sayfanın adresi, tarayıcı bilgileriniz ve IP adresiniz gibi teknik veriler Cloudflare
-                Zaraz aracılığıyla Meta&apos;ya iletilir.
+                Zaraz aracılığıyla Meta&apos;ya iletilir. İletişim formunu gönderdiğinizde, formun gönderildiği
+                bilgisi ile seçtiğiniz işletme türü ve şube sayısı da (ad, telefon gibi bilgiler olmadan) iletilir.
               </li>
             </ul>
 
