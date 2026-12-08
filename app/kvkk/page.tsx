@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import { CookiePreferencesButton } from "@/components/cookie-preferences-button"
 import { siteConfig } from "@/lib/seo"
 
 const pageTitle = "KVKK Aydınlatma Metni | Omnitek H3S"
@@ -59,7 +60,17 @@ export default function KvkkPage() {
               Misafir ağına bağlanırken paylaştığınız ad soyad, telefon numarası, e-posta adresi ile bağlantı
               log kayıtlarınız (IP adresi, MAC adresi, bağlantı zaman damgası) işlenmektedir. Web sitemizdeki
               iletişim formunu doldurduğunuzda ayrıca ad soyad, telefon numarası, işletme adı, işletme türü ve
-              şehir bilgileriniz işlenir.
+              şube sayısı bilgileriniz; paylaşmayı tercih ederseniz pozisyon, şehir ve not bilgileriniz ile
+              talebinizin bize hangi kanaldan ulaştığını gösteren geliş kaynağı bilgisi işlenir.
+            </p>
+            <p className="mt-3">
+              Web sitemizi ziyaret ettiğinizde IP adresiniz ve tarayıcı bilgileriniz gibi teknik veriler,
+              barındırma ve altyapı hizmeti aldığımız sağlayıcılar tarafından işlenir. Çerez penceresinde onay
+              vermeniz halinde ayrıca ziyaret ettiğiniz sayfalar, tarayıcı ve cihaz bilgileriniz ile sitemizdeki
+              işlemleriniz (sayfa görüntüleme, WhatsApp düğmesine tıklama, iletişim formunu gönderme) gibi
+              kullanım verileriniz işlenir. İletişim formunu gönderdiğinizde ölçüm araçlarına yalnızca formun
+              gönderildiği bilgisi ile işletme türü ve şube sayısı iletilir; ad, telefon, işletme adı ve not gibi
+              form içerikleri iletilmez.
             </p>
           </section>
 
@@ -71,6 +82,14 @@ export default function KvkkPage() {
               tarafımıza ilettiğiniz talepler doğrultusunda sizinle iletişime geçilebilmesi hukuki sebeplerine
               dayanarak işlenmektedir.
             </p>
+            <p className="mt-3">
+              Web sitemizin kullanımına ilişkin istatistiklerin çıkarılması (Google Analytics 4) ile
+              reklamlarımızın etkisinin ve sitemizdeki işlemlerin ölçülmesi (Meta Pixel ve Conversions API),
+              çerez penceresinde vereceğiniz açık rızaya (KVKK m.5/1) dayanır. Bu araçlar onay vermediğiniz
+              sürece çalıştırılmaz. Açık rızanızı istediğiniz zaman sayfanın altındaki{" "}
+              <CookiePreferencesButton className="text-primary hover:underline">Çerez Tercihleri</CookiePreferencesButton>{" "}
+              bağlantısından geri alabilirsiniz.
+            </p>
           </section>
 
           <section>
@@ -78,8 +97,22 @@ export default function KvkkPage() {
             <p>
               Kişisel verileriniz, yalnızca yetkili kamu kurum ve kuruluşlarının talebi halinde ve mevzuatın
               öngördüğü sınırlar içinde ilgili makamlarla paylaşılır. İletişim formu verileriniz, formu işleme
-              almamızı sağlayan Formspree adlı hizmet sağlayıcı üzerinden bize ulaştırılır. Verileriniz ticari
-              amaçla üçüncü taraflara aktarılmaz.
+              almamızı sağlayan Formspree adlı hizmet sağlayıcı üzerinden bize ulaştırılır.
+            </p>
+            <p className="mt-3">
+              Çerez penceresinde onay vermeniz halinde, kullanım verileriniz etiket yönetimi altyapımız Cloudflare
+              Zaraz (Cloudflare, Inc.) aracılığıyla Google Analytics 4 için Google Ireland Ltd.&apos;ye ve Meta
+              Pixel / Conversions API için Meta Platforms Ireland Ltd.&apos;ye aktarılır. [KONTROL]
+            </p>
+            {/* TODO: TEYİT — KVKK m.9, 1 Haziran 2024'ten beri yürürlükte olan değişiklikle açık rızayı yalnızca
+                arızi (ara sıra yapılan) aktarımlar için öngörüyor; düzenli aktarımlar için uygunluk kararı veya
+                standart sözleşme (Kurum'a bildirim) gerekebilir. Formspree / Vercel / Cloudflare aktarımlarının
+                dayanağı da hukukçu tarafından netleştirilecek; metin sonuca göre güncellenecek. */}
+            <p className="mt-3">
+              Bu sağlayıcılar ile Formspree, Vercel ve Cloudflare gibi altyapı sağlayıcılarımız verileri Türkiye
+              dışında işleyebilir. Onayınıza bağlı ölçüm araçları kapsamında verilerinizin yurt dışına aktarımı,
+              çerez penceresinde verdiğiniz açık rızaya dayanır (KVKK m.9). [KONTROL] Verileriniz satılmaz ve
+              burada sayılanlar ile yasal zorunluluklar dışında üçüncü taraflara aktarılmaz.
             </p>
           </section>
 
@@ -87,9 +120,13 @@ export default function KvkkPage() {
             <h2 className="font-semibold text-foreground text-lg mb-2">5. Haklarınız</h2>
             <p>
               KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse
-              buna ilişkin bilgi talep etme, işlenme amacına uygun kullanılıp kullanılmadığını öğrenme, eksik
-              veya yanlış işlenmişse düzeltilmesini isteme ve KVKK'da öngörülen şartlar çerçevesinde silinmesini
-              veya yok edilmesini isteme haklarına sahipsiniz.
+              buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme,
+              yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse
+              düzeltilmesini isteme, KVKK'da öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini
+              isteme, düzeltme, silme veya yok etme işlemlerinin verilerin aktarıldığı üçüncü kişilere
+              bildirilmesini isteme, işlenen verilerin münhasıran otomatik sistemlerle analiz edilmesi sonucu
+              aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve kanuna aykırı işleme sebebiyle zarara
+              uğramanız halinde zararın giderilmesini talep etme haklarına sahipsiniz.
             </p>
           </section>
 
