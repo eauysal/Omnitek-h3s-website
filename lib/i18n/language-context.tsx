@@ -30,6 +30,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = locale
+    // Çerez penceresi (Cloudflare Zaraz) sitenin dil seçimini izlesin; varsayılan TR. Zaraz değeri tarayıcıda
+    // saklar ve pencere metnini sayfa yüklenirken sunucuda hazırladığı için yeni dil bir sonraki tam sayfa
+    // yüklemesinde geçerli olur. İlk ziyarette tarayıcı dili belirler. Zaraz yoksa (localhost, önizlemeler) bir şey yapmaz.
+    try {
+      const zaraz = (window as unknown as { zaraz?: { set?: (key: string, value: string) => void } }).zaraz
+      zaraz?.set?.("__zarazConsentLanguage", locale)
+    } catch {
+      // yoksay
+    }
   }, [locale])
 
   const setLocale = (next: Locale) => {
