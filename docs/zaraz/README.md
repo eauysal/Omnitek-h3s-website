@@ -28,8 +28,9 @@ otomatik açılmaz. Bu durumda sitenin alt kısmındaki **Çerez Tercihleri** ba
   istatistikleri; ölçüm ve ilgili içerik). Güncel metinler: "Reklam ve Pazarlama" / "Reklamlarımızın
   etkisini ölçmek ve size ilgili içerik göstermek için Meta (Facebook/Instagram) ve Google Ads
   çerezlerini kullanırız."; İngilizce: "Advertising and Marketing" / "We use Meta (Facebook/Instagram)
-  and Google Ads cookies to measure the impact of our ads and show you relevant content." Biri değişirse öbürünün de güncellenmesi iyi olur. Aynı kapsam sitedeki Gizlilik
-  Politikası'nın 5. bölümünde (`app/gizlilik-politikasi/page.tsx`) ve KVKK Aydınlatma Metni'nin 2–4.
+  and Google Ads cookies to measure the impact of our ads and show you relevant content." Biri
+  değişirse öbürünün de güncellenmesi iyi olur. Aynı kapsam sitedeki Gizlilik Politikası'nın 5.
+  bölümünde (`app/gizlilik-politikasi/page.tsx`) ve KVKK Aydınlatma Metni'nin 2–4.
   bölümlerinde (`app/kvkk/page.tsx`) de anlatılıyor; amaç, araç veya metin değişirse bu iki sayfanın
   da gözden geçirilmesi gerekir. Pencere metnindeki yurt dışı cümlesi, KVKK m.9 dayanağı hukukçu
   tarafından netleşince ona göre güncellenebilir.
