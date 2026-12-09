@@ -45,10 +45,11 @@ export default function GizlilikPolitikasiPage() {
           Gizlilik Politikası
         </h1>
         {/* TODO: TEYİT — metin hukukçu incelemesinden önce yayına alındı (7 Aralık 2026; 8 Aralık'ta form
-            olayının Meta'ya iletimi, ardından Google Analytics 4 / Meta / Zaraz açıklaması eklendi). İnceleme
-            sonrası metin değişirse bu tarih de güncellenecek. Görünür [KONTROL] işaretleri ve
-            [GA4 saklama süresi] yer tutucusu yayından önce çözülüp kaldırılmalı. */}
-        <p className="text-sm text-muted-foreground mb-8">Son güncelleme: 8 Aralık 2026</p>
+            olayının Meta'ya iletimi, 9 Aralık'ta Google Analytics 4 / Google Ads / Meta / Zaraz açıklaması
+            eklendi). İnceleme sonrası metin değişirse bu tarih de güncellenecek. Hukukçuya sorulacak
+            noktalar sayfada görünmez; aşağıdaki TODO: TEYİT notlarında ve ayrı kontrol listesi
+            belgesinde duruyor. */}
+        <p className="text-sm text-muted-foreground mb-8">Son güncelleme: 9 Aralık 2026</p>
 
         <div className="space-y-8 text-muted-foreground leading-relaxed">
           <section>
@@ -86,7 +87,8 @@ export default function GizlilikPolitikasiPage() {
               ücretsiz saha keşfi ve pilot planlamak için kullanırız. Geliş kaynağı bilgisini, hangi tanıtım
               kanallarımızın işe yaradığını değerlendirmek için kullanırız. Onay vermeniz halinde, sitemizin
               nasıl kullanıldığını anlamak için Google Analytics&apos;ten; reklamlarımızın etkisini ölçmek ve size
-              ilgili içerik göstermek için Meta (Facebook/Instagram) araçlarından yararlanırız (bkz. 5. bölüm).
+              ilgili içerik göstermek için Meta (Facebook/Instagram) ve Google Ads araçlarından yararlanırız (bkz.
+              5. bölüm).
             </p>
           </section>
 
@@ -116,9 +118,9 @@ export default function GizlilikPolitikasiPage() {
                 çalıştırılması (Cloudflare Zaraz, bkz. 5. bölüm).
               </li>
               <li>
-                <strong className="font-medium text-foreground">Google (Google Ireland Ltd.) [KONTROL]:</strong>{" "}
-                yalnızca onay vermeniz halinde, sitemizin kullanım istatistikleri (Google Analytics 4). Google bu
-                verileri kendi{" "}
+                <strong className="font-medium text-foreground">Google (Google Ireland Ltd.):</strong>{" "}
+                yalnızca onay vermeniz halinde, sitemizin kullanım istatistikleri (Google Analytics 4) ile
+                reklamlarımızın etkisinin ölçülmesi (Google Ads). Google bu verileri kendi{" "}
                 <a
                   href="https://policies.google.com/privacy"
                   target="_blank"
@@ -130,9 +132,7 @@ export default function GizlilikPolitikasiPage() {
                 kapsamında işler.
               </li>
               <li>
-                <strong className="font-medium text-foreground">
-                  Meta (Meta Platforms Ireland Ltd.) [KONTROL]:
-                </strong>{" "}
+                <strong className="font-medium text-foreground">Meta (Meta Platforms Ireland Ltd.):</strong>{" "}
                 yalnızca onay vermeniz halinde, reklamlarımızın etkisinin ölçülmesi ve size ilgili içerik
                 gösterilmesi (Meta Pixel ve Conversions API). Meta bu verileri kendi{" "}
                 <a
@@ -196,8 +196,12 @@ export default function GizlilikPolitikasiPage() {
             </ul>
 
             <h3 className="font-medium text-foreground mt-5 mb-1">Onayınıza bağlı olanlar</h3>
-            {/* TODO: TEYİT — Google Analytics 4 ve Meta'ya iletilen alanlar ile bu araçların tarayıcıya yazdığı
-                çerezlerin adları/süreleri, onay verilmiş bir tarayıcıda kontrol edilip buraya eklenecek. */}
+            {/* TODO: TEYİT — Google Analytics 4, Google Ads ve Meta'ya iletilen alanlar ile bu araçların
+                tarayıcıya yazdığı çerezlerin adları/süreleri, onay verilmiş bir tarayıcıda kontrol edilip
+                buraya eklenecek. Ayrıca: GA4'te IP gizleme ve WhatsApp düğmesi tıklaması olayının Meta'ya
+                gittiği ile Google Ads'e yalnızca form gönderildi bilgisinin gittiği Zaraz panelinden teyit
+                edilecek; Google/Meta sağlayıcı adlarının (Google Ireland Ltd., Meta Platforms Ireland Ltd.)
+                doğruluğu hukukçuya sorulacak. */}
             <ul className="list-disc pl-5 space-y-2">
               <li>
                 <strong className="font-medium text-foreground">Analiz ve İstatistik</strong>{" "}
@@ -217,6 +221,16 @@ export default function GizlilikPolitikasiPage() {
                 sayısı iletilir; adınız, telefon numaranız, işletme adınız ve notunuz gibi form içerikleri
                 Meta&apos;yla paylaşılmaz.
               </li>
+              <li>
+                <strong className="font-medium text-foreground">Reklam ve Pazarlama</strong>{" "}
+                (Google Ads – Google Ireland Ltd.): reklamlarımızın etkisini ölçmek, size ilgili reklamlar
+                göstermek ve sitemizdeki işlemleri (sayfa görüntülemeleri ve iletişim formu gönderimleri) ölçmek
+                için kullanılır. Yalnızca çerez penceresinde bu izni verirseniz çalışır. Onay verdiğinizde
+                ziyaret ettiğiniz sayfanın adresi, tarayıcı bilgileriniz ve IP adresiniz gibi teknik veriler
+                Cloudflare Zaraz aracılığıyla Google&apos;a iletilir. İletişim formunu gönderdiğinizde yalnızca
+                formun gönderildiği bilgisi iletilir; adınız, telefon numaranız, işletme adınız ve notunuz gibi
+                form içerikleri Google&apos;la paylaşılmaz.
+              </li>
             </ul>
             <p className="mt-3">
               Bu araçlar sitemize, etiket yönetimi altyapısı olarak Cloudflare Zaraz (Cloudflare, Inc.) üzerinden
@@ -232,15 +246,18 @@ export default function GizlilikPolitikasiPage() {
             <p>
               Google, Meta ve Cloudflare verileri Türkiye dışında işleyebilir. Onayınıza bağlı ölçüm araçları
               kapsamında verilerinizin yurt dışına aktarımı, çerez penceresinde verdiğiniz açık rızaya dayanır
-              (KVKK m.9). [KONTROL]
+              (KVKK m.9).
             </p>
 
             <h3 className="font-medium text-foreground mt-5 mb-1">Saklama süreleri</h3>
+            {/* TODO: TEYİT — GA4 saklama süresi "en fazla 14 ay" (GA4'te seçilebilen en uzun süre; ayar 2 veya
+                14 ay olabilir). GA4 → Yönetici → Veri toplama ve değişiklik → Veri saklama'daki gerçek ayar
+                kontrol edilip metin netleştirilecek. */}
             <p>
               Ölçüm araçlarıyla işlenen veriler, her sağlayıcının kendi saklama ayarları ve politikaları
-              çerçevesinde saklanır. Google Analytics 4&apos;teki kullanım verileri [GA4 saklama süresi] süreyle
-              saklanır. Meta&apos;ya iletilen veriler Meta&apos;nın gizlilik politikasında belirtilen süreler
-              boyunca saklanır. Çerez tercihiniz 1 yıl saklanır.
+              çerçevesinde saklanır. Google Analytics 4&apos;teki olay düzeyinde kullanım verileri en fazla 14 ay
+              saklanır. Google Ads ve Meta&apos;ya iletilen veriler, ilgili sağlayıcının gizlilik politikasında
+              belirtilen süreler boyunca saklanır. Çerez tercihiniz 1 yıl saklanır.
             </p>
 
             <h3 className="font-medium text-foreground mt-5 mb-1">Tercihinizi değiştirmek</h3>

@@ -22,9 +22,13 @@ otomatik açılmaz. Bu durumda sitenin alt kısmındaki **Çerez Tercihleri** ba
 ## Bu dosyalarda olmayan, panelden yönetilen metinler
 
 - **Amaçlar (Purposes):** "Analiz ve İstatistik" (Google Analytics 4) ve "Reklam ve Pazarlama"
-  (Meta) adları ve açıklamaları panelde, Consent → Purposes altında duruyor. Açıklamalar ile pencere
-  metnindeki Google Analytics / Meta cümlesi aynı kapsamı anlatmalı (kullanım istatistikleri; ölçüm ve
-  ilgili içerik). Biri değişirse öbürünün de güncellenmesi iyi olur. Aynı kapsam sitedeki Gizlilik
+  (Meta ve Google Ads) adları ve açıklamaları panelde, Consent → Purposes altında duruyor. Her dilde
+  **Name** ve **Description** ayrı kutulardır; ad ile açıklamayı tek kutuya yazmayın. Açıklamalar ile
+  pencere metnindeki Google Analytics / Meta / Google Ads cümlesi aynı kapsamı anlatmalı (kullanım
+  istatistikleri; ölçüm ve ilgili içerik). Güncel metinler: "Reklam ve Pazarlama" / "Reklamlarımızın
+  etkisini ölçmek ve size ilgili içerik göstermek için Meta (Facebook/Instagram) ve Google Ads
+  çerezlerini kullanırız."; İngilizce: "Advertising and Marketing" / "We use Meta (Facebook/Instagram)
+  and Google Ads cookies to measure the impact of our ads and show you relevant content." Biri değişirse öbürünün de güncellenmesi iyi olur. Aynı kapsam sitedeki Gizlilik
   Politikası'nın 5. bölümünde (`app/gizlilik-politikasi/page.tsx`) ve KVKK Aydınlatma Metni'nin 2–4.
   bölümlerinde (`app/kvkk/page.tsx`) de anlatılıyor; amaç, araç veya metin değişirse bu iki sayfanın
   da gözden geçirilmesi gerekir. Pencere metnindeki yurt dışı cümlesi, KVKK m.9 dayanağı hukukçu

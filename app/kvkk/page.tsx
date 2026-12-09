@@ -84,8 +84,8 @@ export default function KvkkPage() {
             </p>
             <p className="mt-3">
               Web sitemizin kullanımına ilişkin istatistiklerin çıkarılması (Google Analytics 4) ile
-              reklamlarımızın etkisinin ve sitemizdeki işlemlerin ölçülmesi (Meta Pixel ve Conversions API),
-              çerez penceresinde vereceğiniz açık rızaya (KVKK m.5/1) dayanır. Bu araçlar onay vermediğiniz
+              reklamlarımızın etkisinin ve sitemizdeki işlemlerin ölçülmesi (Meta Pixel, Conversions API ve Google
+              Ads), çerez penceresinde vereceğiniz açık rızaya (KVKK m.5/1) dayanır. Bu araçlar onay vermediğiniz
               sürece çalıştırılmaz. Açık rızanızı istediğiniz zaman sayfanın altındaki{" "}
               <CookiePreferencesButton className="text-primary hover:underline">Çerez Tercihleri</CookiePreferencesButton>{" "}
               bağlantısından geri alabilirsiniz.
@@ -101,9 +101,11 @@ export default function KvkkPage() {
             </p>
             <p className="mt-3">
               Çerez penceresinde onay vermeniz halinde, kullanım verileriniz etiket yönetimi altyapımız Cloudflare
-              Zaraz (Cloudflare, Inc.) aracılığıyla Google Analytics 4 için Google Ireland Ltd.&apos;ye ve Meta
-              Pixel / Conversions API için Meta Platforms Ireland Ltd.&apos;ye aktarılır. [KONTROL]
+              Zaraz (Cloudflare, Inc.) aracılığıyla Google Analytics 4 ve Google Ads için Google Ireland
+              Ltd.&apos;ye ve Meta Pixel / Conversions API için Meta Platforms Ireland Ltd.&apos;ye aktarılır.
             </p>
+            {/* TODO: TEYİT — Google Ireland Ltd. ve Meta Platforms Ireland Ltd. adlarının doğruluğu ile bu
+                şirketlerin veri sorumlusu mu veri işleyen mi sayılacağı hukukçuya sorulacak. */}
             {/* TODO: TEYİT — KVKK m.9, 1 Haziran 2024'ten beri yürürlükte olan değişiklikle açık rızayı yalnızca
                 arızi (ara sıra yapılan) aktarımlar için öngörüyor; düzenli aktarımlar için uygunluk kararı veya
                 standart sözleşme (Kurum'a bildirim) gerekebilir. Formspree / Vercel / Cloudflare aktarımlarının
@@ -111,7 +113,7 @@ export default function KvkkPage() {
             <p className="mt-3">
               Bu sağlayıcılar ile Formspree, Vercel ve Cloudflare gibi altyapı sağlayıcılarımız verileri Türkiye
               dışında işleyebilir. Onayınıza bağlı ölçüm araçları kapsamında verilerinizin yurt dışına aktarımı,
-              çerez penceresinde verdiğiniz açık rızaya dayanır (KVKK m.9). [KONTROL] Verileriniz satılmaz ve
+              çerez penceresinde verdiğiniz açık rızaya dayanır (KVKK m.9). Verileriniz satılmaz ve
               burada sayılanlar ile yasal zorunluluklar dışında üçüncü taraflara aktarılmaz.
             </p>
           </section>
