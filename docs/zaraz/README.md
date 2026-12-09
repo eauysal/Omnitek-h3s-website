@@ -1,8 +1,8 @@
 # Çerez onayı (Cloudflare Zaraz)
 
 Sitedeki çerez onay penceresi bu depoda değil, Cloudflare Zaraz'da çalışıyor. Zaraz pencereyi
-Cloudflare'in kenar sunucusunda sayfaya ekliyor ve Meta Pixel'i yalnızca ziyaretçi onay verirse
-yüklüyor. Bu klasördeki dosyalar Cloudflare paneline elle yapıştırılmak için hazırlandı. Sitenin
+Cloudflare'in kenar sunucusunda sayfaya ekliyor; Google Analytics 4'ü ve Meta Pixel'i yalnızca
+ziyaretçi ilgili amaca onay verirse yüklüyor. Bu klasördeki dosyalar Cloudflare paneline elle yapıştırılmak için hazırlandı. Sitenin
 koduna dahil değiller ve derlemeye girmiyorlar.
 
 ## Dosyalar ve paneldeki yerleri
@@ -21,11 +21,18 @@ otomatik açılmaz. Bu durumda sitenin alt kısmındaki **Çerez Tercihleri** ba
 
 ## Bu dosyalarda olmayan, panelden yönetilen metinler
 
-- **Amaç (Purpose):** "Reklam ve Pazarlama" adı ve açıklaması panelde, Consent → Purposes altında
-  duruyor. Açıklama ile pencere metnindeki Meta cümlesi aynı kapsamı anlatmalı (ölçüm ve ilgili içerik).
-  Biri değişirse öbürünün de güncellenmesi iyi olur. Aynı kapsam sitedeki Gizlilik Politikası'nın
-  5. bölümünde de anlatılıyor (`app/gizlilik-politikasi/page.tsx`); amaç veya metin değişirse
-  politikanın da gözden geçirilmesi gerekir.
+- **Amaçlar (Purposes):** "Analiz ve İstatistik" (Google Analytics 4) ve "Reklam ve Pazarlama"
+  (Meta ve Google Ads) adları ve açıklamaları panelde, Consent → Purposes altında duruyor. Her dilde
+  **Name** ve **Description** ayrı kutulardır; ad ile açıklamayı tek kutuya yazmayın. Açıklamalar ile
+  pencere metnindeki Google Analytics / Meta / Google Ads cümlesi aynı kapsamı anlatmalı (kullanım
+  istatistikleri; ölçüm ve ilgili içerik). Güncel metinler: "Reklam ve Pazarlama" / "Reklamlarımızın
+  etkisini ölçmek ve size ilgili içerik göstermek için Meta (Facebook/Instagram) ve Google Ads
+  çerezlerini kullanırız."; İngilizce: "Advertising and Marketing" / "We use Meta (Facebook/Instagram)
+  and Google Ads cookies to measure the impact of our ads and show you relevant content." Biri değişirse öbürünün de güncellenmesi iyi olur. Aynı kapsam sitedeki Gizlilik
+  Politikası'nın 5. bölümünde (`app/gizlilik-politikasi/page.tsx`) ve KVKK Aydınlatma Metni'nin 2–4.
+  bölümlerinde (`app/kvkk/page.tsx`) de anlatılıyor; amaç, araç veya metin değişirse bu iki sayfanın
+  da gözden geçirilmesi gerekir. Pencere metnindeki yurt dışı cümlesi, KVKK m.9 dayanağı hukukçu
+  tarafından netleşince ona göre güncellenebilir.
 - **Buton adları:** Panelde **Consent button translations** altında dil bazında değiştirilebiliyor
   (Accept all, Reject all, Confirm). "Tümünü kabul et" ile "Tümünü reddet" aynı yazımda olursa
   tutarlı görünür.
